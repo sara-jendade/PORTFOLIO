@@ -11,6 +11,10 @@ npm run dev
 
 Open http://localhost:5173. Other commands:
 
+
+or https://portofiosj.netlify.app/
+
+
 ```bash
 npm run build      # type-check + production build into dist/
 npm run preview    # serve the production build locally
