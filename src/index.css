@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ink: 11 7 7;
+    --card: 20 13 13;
+    --wine: 90 22 32;
+    --wine-light: 138 35 53;
+    --nude: 217 184 160;
+    --muted: 169 154 148;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --ink: 244 237 230;
+    --card: 255 250 245;
+    --wine: 122 38 52;
+    --wine-light: 164 58 78;
+    --nude: 61 37 39;
+    --muted: 117 102 103;
+  }
+
+  html {
+    scroll-behavior: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink font-sans text-nude antialiased;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(
+        ellipse 70% 45% at 82% 8%,
+        rgba(90, 22, 32, 0.35),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 8% 72%,
+        rgba(138, 35, 53, 0.16),
+        transparent 72%
+      );
+    background-attachment: fixed;
+  }
+
+  :root[data-theme="light"] body {
+    background-image:
+      radial-gradient(
+        ellipse 70% 45% at 82% 8%,
+        rgba(164, 58, 78, 0.12),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 8% 72%,
+        rgba(122, 38, 52, 0.08),
+        transparent 72%
+      );
+  }
+
+  ::selection {
+    background: rgba(138, 35, 53, 0.8);
+    color: #f5e6da;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d9b8a0;
+    outline-offset: 4px;
+    border-radius: 9999px;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b0707;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #5a1620;
+    border: 2px solid #0b0707;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8a2335;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.045] backdrop-blur-xl;
+  }
+
+  .label-caps {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-muted sm:text-xs;
+  }
+
+  .display-title {
+    @apply font-display uppercase leading-[0.85] tracking-[-0.045em] text-nude;
+  }
+
+  .pill-link {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-nude transition-colors duration-300 hover:border-wine-light hover:bg-wine-light/25 hover:text-white;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-4 text-[0.95rem] text-nude placeholder:text-muted/50 transition duration-300 hover:border-white/20 focus:border-wine-light focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-wine-light/30;
+  }
+
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    mix-blend-mode: soft-light;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(217, 184, 160, 0.16),
+      transparent 65%
+    );
+  }
+
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active [data-cursor-hover] {
+      cursor: none !important;
+    }
+
+    html[data-theme="light"] body {
+      background: #f4ede6 !important;
+      color: #3d2527 !important;
+      background-image:
+        radial-gradient(
+          ellipse 70% 45% at 82% 8%,
+          rgba(164, 58, 78, 0.16),
+          transparent 70%
+        ),
+        radial-gradient(
+          ellipse 60% 50% at 8% 72%,
+          rgba(122, 38, 52, 0.09),
+          transparent 72%
+        ) !important;
+    }
+
+    html[data-theme="light"] .bg-ink {
+      background-color: #f4ede6 !important;
+    }
+
+    html[data-theme="light"] .bg-card,
+    html[data-theme="light"] .glass {
+      background-color: rgba(255, 250, 245, 0.92) !important;
+      border-color: rgba(122, 38, 52, 0.14) !important;
+    }
+
+    html[data-theme="light"] .text-nude,
+    html[data-theme="light"] .display-title {
+      color: #3d2527 !important;
+    }
+
+    html[data-theme="light"] .text-muted,
+    html[data-theme="light"] .label-caps {
+      color: #756667 !important;
+    }
+
+    html[data-theme="light"] [class*="bg-white"] {
+      background-color: rgba(122, 38, 52, 0.055) !important;
+    }
+
+    html[data-theme="light"] [class*="border-white"] {
+      border-color: rgba(122, 38, 52, 0.14) !important;
+    }
+
+    html[data-theme="light"] ::-webkit-scrollbar-track {
+      background: #f4ede6;
+    }
+
+    html[data-theme="light"] ::-webkit-scrollbar-thumb {
+      background: #a43a4e;
+      border-color: #f4ede6;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 12%,
+      black 88%,
+      transparent
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .grain-overlay {
+    opacity: 0.03;
+  }
+}
