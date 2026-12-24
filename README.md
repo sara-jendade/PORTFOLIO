@@ -9,10 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Other commands:
-
-
-or https://portofiosj.netlify.app/
+Open in  https://portofiosj.netlify.app/
 
 
 ```bash
